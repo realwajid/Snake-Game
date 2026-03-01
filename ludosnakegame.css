@@ -1,0 +1,85 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredoka+One&display=swap');
+
+body {
+    background-color: #fcf3cf;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    font-family: 'Fredoka One', cursive;
+}
+
+.main-title {
+    text-align: center;
+    color: #d35400;
+    font-size: 3.5rem;
+    text-shadow: 4px 4px #fff;
+    margin-bottom: 20px;
+}
+
+.board-wrapper {
+    position: relative;
+    width: 500px;
+    height: 500px;
+    border: 10px solid #a04000;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+}
+
+/* Grid Design */
+.grid-board {
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    grid-template-rows: repeat(10, 1fr);
+    width: 100%;
+    height: 100%;
+}
+
+.cell {
+    display: flex;
+    padding: 5px;
+    font-size: 12px;
+    border: 0.1px solid rgba(0,0,0,0.05);
+}
+
+.color-a { background-color: #f9b115; }
+.color-b { background-color: #ffda44; }
+
+/* --- REAL SNAKE EFFECT --- */
+.snakes-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 10;
+}
+
+.snake-body {
+    fill: none;
+    stroke-width: 12;
+    stroke-linecap: round;
+    /* Snake scales pattern */
+    stroke-dasharray: 5 2; 
+    filter: drop-shadow(2px 4px 4px rgba(0,0,0,0.4));
+}
+
+.s-alt { stroke-dasharray: 8 3; }
+
+/* --- REAL LADDER EFFECT --- */
+.ladder {
+    position: absolute;
+    width: 35px;
+    background-color: transparent;
+    border-left: 6px solid #5d4037;
+    border-right: 6px solid #5d4037;
+    /* Wooden rungs */
+    background-image: linear-gradient(#5d4037 4px, transparent 4px);
+    background-size: 100% 18px;
+    z-index: 5;
+    filter: drop-shadow(2px 4px 5px rgba(0,0,0,0.3));
+}
+
+.lad-pos-1 { height: 180px; bottom: 40px; left: 120px; transform: rotate(-10deg); }
+.lad-pos-2 { height: 300px; top: 50px; right: 80px; transform: rotate(5deg); }

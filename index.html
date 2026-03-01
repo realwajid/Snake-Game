@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real Snake & Ladder Board</title>
+    <link rel="stylesheet" href="ludosnakegame.css">
+</head>
+<body>
+
+    <div class="game-container">
+        <h1 class="main-title">SNAKE <span class="amp">&</span> LADDER</h1>
+
+        <div class="board-wrapper">
+            <div class="grid-board" id="gridBoard"></div>
+
+            <svg class="snakes-layer" viewBox="0 0 500 500">
+                <path class="snake-body" d="M 100 100 Q 150 50 200 100 T 300 150" stroke="#2ecc71" />
+                <circle cx="100" cy="100" r="8" fill="#1b5e20" /> <path class="snake-body s-alt" d="M 400 50 Q 350 150 400 250 T 300 400" stroke="#27ae60" />
+                <circle cx="400" cy="50" r="8" fill="#0d3b0d" /> </svg>
+
+            <div class="ladder lad-pos-1"></div>
+            <div class="ladder lad-pos-2"></div>
+        </div>
+    </div>
+
+    <script>
+        // Generating 100 boxes via JS to keep HTML clean
+        const board = document.getElementById('gridBoard');
+        for (let i = 100; i >= 1; i--) {
+            const cell = document.createElement('div');
+            cell.className = 'cell ' + (i % 2 === 0 ? 'color-a' : 'color-b');
+            cell.innerHTML = `<span>${i}</span>`;
+            board.appendChild(cell);
+        }
+    </script>
+</body>
+</html>
